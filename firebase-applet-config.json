@@ -1,0 +1,12 @@
+{
+  "projectId": "zeno-s-debate-room",
+  "appId": "1:341955258164:web:b817b84b69f3af692f6761",
+  "apiKey": "AIzaSyCeMgNG8ejaVJOgGu5HJF6oH-ize2K3TVA",
+  "authDomain": "localhost",
+  "firestoreDatabaseId": "default",
+  "storageBucket": "zeno-s-debate-room.firebasestorage.app",
+  "messagingSenderId": "341955258164",
+  "measurementId": "G-F8DC36GDJ1",
+  "oAuthClientId": "341955258164-g4q4v9f3n2m5hk1r1e5d3s8q7p4j9k8v.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

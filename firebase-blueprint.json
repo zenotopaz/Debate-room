@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "Registered user accounts managed by Firebase Auth",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Display Name" },
+        "email": { "type": "string", "description": "User Email" },
+        "role": { "type": "string", "enum": ["debater", "speaker", "poet", "judge", "admin"], "description": "System role" },
+        "isAdmin": { "type": "boolean", "description": "True only for the single designated system administrator" },
+        "bio": { "type": "string", "description": "User Bio" },
+        "category": { "type": "string", "description": "Preferred debate category" },
+        "points": { "type": "number", "description": "Leaderboard points" },
+        "avatarColor": { "type": "string", "description": "Avatar Tailwind gradient" },
+        "teamId": { "type": "string", "description": "Associated Team ID" },
+        "wins": { "type": "number", "description": "Total debate victories" },
+        "losses": { "type": "number", "description": "Total debate losses" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "participants": {
+      "title": "Participants",
+      "description": "Arena debaters, poets, judges and administrators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "points": { "type": "number" },
+        "bio": { "type": "string" },
+        "category": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "teamId": { "type": "string" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "role", "points"]
+    },
+    "teams": {
+      "title": "Teams",
+      "description": "3-person parliamentary teams",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "memberIds": { "type": "array", "items": { "type": "string" } },
+        "totalPoints": { "type": "number" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "memberIds"]
+    },
+    "matches": {
+      "title": "Matches",
+      "description": "Live debate and speech duels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string" },
+        "teamPropId": { "type": "string" },
+        "teamOppId": { "type": "string" },
+        "winner": { "type": "string" },
+        "propTotalScore": { "type": "number" },
+        "oppTotalScore": { "type": "number" },
+        "officialVerdict": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "status"]
+    },
+    "system": {
+      "title": "System Config",
+      "description": "System level single admin authority and configurations",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "description": "UID of the single allowed administrator" },
+        "adminEmail": { "type": "string", "description": "Email of the single allowed administrator" },
+        "adminName": { "type": "string", "description": "Name of the single allowed administrator" },
+        "judgePassword": { "type": "string", "description": "Judicial ballot unlock passcode" },
+        "lastUpdated": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["adminUid", "adminEmail"]
+    }
+  },
+  "firestoreDatabaseId": "ai-studio-zenosdebateroom-33c13c41-663d-4432-b11a-ab56089f4392"
+}

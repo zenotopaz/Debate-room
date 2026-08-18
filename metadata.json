@@ -1,0 +1,6 @@
+{
+  "name": "Zeno's Debate Room",
+  "description": "An interactive live arena and scoring hub for student debaters, public speakers, and poets, featuring 3v3 team matchups, judge rubrics, live turn timers, and real recording capabilities.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
